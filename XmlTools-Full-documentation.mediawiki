@@ -846,5 +846,3 @@ Let's say your want to add one additional ammo and cell to all characters that a
       </Objects>
  </Oni>
 |}
-
-[[Category:Bi-platform modding tools]][[Category:Completed modding tools]][[Category:Modding tutorials]]
