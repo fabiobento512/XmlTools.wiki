@@ -1,0 +1,850 @@
+=Overview=
+
+This page describes all XmlTools options with examples. It is needed to avoid too much content in the XmlTools [[XmlTools|main page]].
+
+=Command-line operations=
+
+==Overview==
+
+==--add-values==
+
+===Description===
+
+This operation allows you to add new XML values to existing XML elements. The values should be space separated and contained within quotes.
+
+Usage:
+<tt>XmlTools --add-values --new-val "new values"</tt>
+
+===Example===
+Let's say you want to add the Unkillable and the NonCombatant flag to A_L18 character.
+
+
+'''XmlTools command:'''
+<pre>XmlTools --add-values --new-val "Unkillable NonCombatant" --xpath-expression "/Oni/Objects/CHAR[@Id='3926']/OSD/Flags" --files "BINACJBOCharacter.xml"</pre>
+
+{| style="margin: 1em auto 1em auto;" <!-- Centers table -->
+! style="width: 50%;" | XML Original
+! style="width: 50%;" | XML After Command
+|-
+|
+ <Oni>
+      <Objects>
+            <CHAR Id="3926">
+                  <Header>
+                  <Flags />
+                  <Position>-37.3426628 756 -491.6369</Position>
+                  <Rotation>0 221.15564 0</Rotation>
+                  </Header>
+                  <OSD>
+                        <Flags><span style="color:blue">NotInitiallyPresent</span></Flags>
+                        <Class>TCTF_lite_1</Class>
+                        <Name>A_L18</Name>
+                        <Weapon>w8_mbo</Weapon>
+                  ...
+                  </OSD>
+            </CHAR>
+      ...
+      </Objects>
+ </Oni>
+|
+ <Oni>
+      <Objects>
+            <CHAR Id="3926">
+                  <Header>
+                  <Flags />
+                  <Position>-37.3426628 756 -491.6369</Position>
+                  <Rotation>0 221.15564 0</Rotation>
+                  </Header>
+                  <OSD>
+                        <Flags>NotInitiallyPresent <span style="color:red">Unkillable NonCombatant</span></Flags>
+                        <Class>TCTF_lite_1</Class>
+                        <Name>A_L18</Name>
+                        <Weapon>w8_mbo</Weapon>
+                  ...
+                  </OSD>
+            </CHAR>
+      ...
+      </Objects>
+ </Oni>
+|}
+
+==--remove-values==
+
+===Description===
+
+This operation allows you to remove XML values from existing XML elements. The values to remove should be space separated and contained within quotes.
+
+<tt>Usage: XmlTools --remove-values --current-val "current values to remove"</tt>
+
+===Example===
+
+Let's say you want to remove the UpgradeDifficulty and InfiniteAmmo flags from D_S82 character.
+
+
+'''XmlTools command:'''
+<pre>XmlTools --remove-values --current-val "UpgradeDifficulty InfiniteAmmo" --xpath-expression "/Oni/Objects/CHAR[@Id='7643']/OSD/Flags" --files "BINACJBOCharacter.xml"</pre>
+
+{| style="margin: 1em auto 1em auto;" <!-- Centers table -->
+! style="width: 50%;" | XML Original
+! style="width: 50%;" | XML After Command
+|-
+|
+ <Oni>
+      <Objects>
+            <CHAR Id="7643">
+                  <Header>
+                  <Flags />
+                  <Position>173.626175 0 36.94594</Position>
+                  <Rotation>0 134.847549 0</Rotation>
+                  </Header>
+                  <OSD>
+                        <Flags><span style="color:blue">NotInitiallyPresent UpgradeDifficulty InfiniteAmmo</span></Flags>
+                        <ClassTCTF_swat_1</Class>
+                        <Name>D_S82</Name>
+                        <Weapon>w3_phr</Weapon>
+                  ...
+                  </OSD>
+            </CHAR>
+      ...
+      </Objects>
+ </Oni>
+|
+ <Oni>
+      <Objects>
+            <CHAR Id="7643">
+                  <Header>
+                  <Flags />
+                  <Position>173.626175 0 36.94594</Position>
+                  <Rotation>0 134.847549 0</Rotation>
+                  </Header>
+                  <OSD>
+                        <Flags><span style="color:red">NotInitiallyPresent</span></Flags>
+                        <ClassTCTF_swat_1</Class>
+                        <Name>D_S82</Name>
+                        <Weapon>w3_phr</Weapon>
+                  ...
+                  </OSD>
+            </CHAR>
+      ...
+      </Objects>
+ </Oni>
+|}
+
+==--replace-value==
+
+===Description===
+
+This operation allows you to replace 1 XML value from existing XML elements.
+
+<tt>Usage: XmlTools --replace-value --current-val "currentValue" --new-val "newValue"</tt>
+
+===Example===
+Let's say you want to swap all the w1_tap weapons from characters to w8_mbo.
+
+
+'''XmlTools command:'''
+<pre>XmlTools --replace-value --current-val "w1_tap" --new-val "w8_mbo" --element-name "Weapon" --parent-element-name "OSD" --files "BINACJBOCharacter.xml"</pre>
+
+{| style="margin: 1em auto 1em auto;" <!-- Centers table -->
+! style="width: 50%;" | XML Original
+! style="width: 50%;" | XML After Command
+|-
+|
+ <Oni>
+      <Objects>
+            <CHAR Id="7209">
+                  <Header>
+                  <Flags />
+                  <Position>434.9334 756 -231.2183</Position>
+                  <Rotation>0 258.058838 0</Rotation>
+                  </Header>
+                  <OSD>
+                        <Flags>NotInitiallyPresent</Flags>
+                        <Class>TCTF_lite_1</Class>
+                        <Name>l7</Name>
+                        <Weapon><span style="color:blue">w1_tap</span></Weapon>
+                  ...
+                  </OSD>
+            </CHAR>
+      ...
+      </Objects>
+ </Oni>
+|
+ <Oni>
+      <Objects>
+            <CHAR Id="7209">
+                  <Header>
+                  <Flags />
+                  <Position>434.9334 756 -231.2183</Position>
+                  <Rotation>0 258.058838 0</Rotation>
+                  </Header>
+                  <OSD>
+                        <Flags>NotInitiallyPresent</Flags>
+                        <Class>TCTF_lite_1</Class>
+                        <Name>l7</Name>
+                        <Weapon><span style="color:red">w8_mbo</span></Weapon>
+                  ...
+                  </OSD>
+            </CHAR>
+      ...
+      </Objects>
+ </Oni>
+|}
+
+==--replace-all-values==
+
+===Description===
+
+This operation allows you to replace all the XML values from existing XML elements. The new values should be space separated and contained within quotes.
+
+<tt>Usage: XmlTools --replace-all-values --new-val "new values"</tt>
+
+===Example===
+Let's say you want to replace all the flags in all characters by InfiniteAmmo and NotInitiallyPresent flags.
+
+
+'''XmlTools command:'''
+<pre>XmlTools --replace-all-values --new-val "NotInitiallyPresent InfiniteAmmo" --element-name "Flags" --parent-element-name "OSD" --files "BINACJBOCharacter.xml"</pre>
+
+{| style="margin: 1em auto 1em auto;" <!-- Centers table -->
+! style="width: 50%;" | XML Original
+! style="width: 50%;" | XML After Command
+|-
+|
+ <Oni>
+      <Objects>
+            <CHAR Id="7643">
+                  <Header>
+                  <Flags />
+                  <Position>173.626175 0 36.94594</Position>
+                  <Rotation>0 134.847549 0</Rotation>
+                  </Header>
+                  <OSD>
+                        <Flags><span style="color:blue">NoAutoDrop UpgradeDifficulty CanSpawnMultiple</span></Flags>
+                        <ClassTCTF_swat_1</Class>
+                        <Name>D_S82</Name>
+                        <Weapon>w3_phr</Weapon>
+                  ...
+                  </OSD>
+            </CHAR>
+      ...
+      </Objects>
+ </Oni>
+|
+ <Oni>
+      <Objects>
+            <CHAR Id="7643">
+                  <Header>
+                  <Flags />
+                  <Position>173.626175 0 36.94594</Position>
+                  <Rotation>0 134.847549 0</Rotation>
+                  </Header>
+                  <OSD>
+                        <Flags><span style="color:red">NotInitiallyPresent InfiniteAmmo</span></Flags>
+                        <ClassTCTF_swat_1</Class>
+                        <Name>D_S82</Name>
+                        <Weapon>w3_phr</Weapon>
+                  ...
+                  </OSD>
+            </CHAR>
+      ...
+      </Objects>
+ </Oni>
+|}
+
+==--update-elements==
+
+===Description===
+
+This operation allows you to update all values in a set of existing XML elements. The values differences must be space separated and contained within quotes.
+
+<tt>Usage: XmlTools --update-elements --diff-old-new-val "differences old-new values"</tt>
+
+===Examples===
+
+====Example 1====
+
+Let's say you have a Level built on Google Sketchup. Inside the level you have positioned all the characters that are spawn during the gameplay. However for some reason you need to change the position of the level and the character accordingly. You can move the level inside the level editor, while the positions of the character can be updated using XmlTools.
+
+You know the difference between the old level position and the new level position is 130 in X, 80 in Y and 0 in Z.
+
+'''XmlTools command:'''
+<pre>XmlTools --update-elements --diff-old-new-val "130 80 0" --element-name "Position" --parent-element-name "Header" --files "BINACJBOCharacter.xml"</pre>
+
+{| style="margin: 1em auto 1em auto;" <!-- Centers table -->
+! style="width: 50%;" | XML Original
+! style="width: 50%;" | XML After Command
+|-
+|
+ <Oni>
+      <Objects>
+            <CHAR Id="3873">
+                  <Header>
+                  ...
+                  <Position><span style="color:blue">227.145248 756 -403.65567</span></Position>
+                  ...
+                  </Header>
+                  ...
+            </CHAR>
+            <CHAR Id="3922">
+                  <Header>
+                  ...
+                  <Position><span style="color:blue">501.63855 756 223.189484</span></Position>
+                  ...
+                  </Header>
+                  ...
+            </CHAR>
+            <CHAR Id="3926">
+                  <Header>
+                  ...
+                  <Position><span style="color:blue">-37.3426628 756 -491.6369</span></Position>
+                  ...
+                  </Header>
+                  ...
+            </CHAR>
+            ...
+      ...
+      </Objects>
+ </Oni>
+|
+ <Oni>
+      <Objects>
+            <CHAR Id="3873">
+                  <Header>
+                  ...
+                  <Position><span style="color:red">97.145248 676 -403.65567</span></Position>
+                  ...
+                  </Header>
+                  ...
+            </CHAR>
+            <CHAR Id="3922">
+                  <Header>
+                  ...
+                  <Position><span style="color:red">371.63855 676 223.189484</span></Position>
+                  ...
+                  </Header>
+                  ...
+            </CHAR>
+            <CHAR Id="3926">
+                  <Header>
+                  ...
+                  <Position><span style="color:red">-167.342663 676 -491.6369</span></Position>
+                  ...
+                  </Header>
+                  ...
+            </CHAR>
+            ...
+      ...
+      </Objects>
+ </Oni>
+|}
+
+
+====Example 2====
+
+Let's say you want to use tanker forward throw to a new character. You know that your new character has higher pelvis than the tanker, so you need to update all the heights of tanker animation to match those of your new character.
+
+We also know that difference between tanker animation (old value) and your character's (new value) is -0.7970685.
+
+
+'''XmlTools command:'''
+<pre>XmlTools --update-elements --diff-old-new-val "-0.7970685" --element-name "Height" --parent-element-name "Heights" --files "TRAMTANCOMthrow_fw.xml"</pre>
+
+{| style="margin: 1em auto 1em auto;" <!-- Centers table -->
+! style="width: 50%;" | XML Original
+! style="width: 50%;" | XML After Command
+|-
+|
+ <Oni>
+      <Animation>
+            ...
+            <Heights>
+                  <Height><span style="color:blue">9.12794</span></Height>
+                  <Height><span style="color:blue">9.25521</span></Height>
+                  <Height><span style="color:blue">9.401095</span></Height>
+                  <Height><span style="color:blue">9.556288</span></Height>
+                  <Height><span style="color:blue">9.711483</span></Height>
+                  <Height><span style="color:blue">9.857368</span></Height>
+                  <Height><span style="color:blue">9.984637</span></Height>
+                  <Height><span style="color:blue">10.0839806</span></Height>
+                  ...
+            <Heights>
+            ...
+      </Animation>
+ </Oni>
+|
+ <Oni>
+      <Animation>
+            ...
+            <Heights>
+                  <Height><span style="color:red">9.9250085</span></Height>
+                  <Height><span style="color:red">10.0522785</span></Height>
+                  <Height><span style="color:red">10.1981635</span></Height>
+                  <Height><span style="color:red">10.3533565</span></Height>
+                  <Height><span style="color:red">10.5085515</span></Height>
+                  <Height><span style="color:red">10.6544365</span></Height>
+                  <Height><span style="color:red">10.7817055</span></Height>
+                  <Height><span style="color:red">10.8810491</span></Height>
+                  ...
+            <Heights>
+            ...
+      </Animation>
+ </Oni>
+|}
+
+==--invert-elements==
+
+===Description===
+
+This operation allows you to invert a set of XML elements.
+
+<tt>Usage: XmlTools --invert-elements</tt>
+
+===Example===
+Let's say you want to invert the helicopter animation from Oni's final level. If you notice in that level the helicopter comes from down to above to reach the compound higher spot then it goes down again. If we invert the helicopter animation it will come from above to down and then to above again (which what was did in Old China mod).
+
+For simplicity we will only edit one part of the helicopter animation: 'heli_interior09' and its Translation (position) element. Please note that to invert correctly the animation you will need to invert Rotation element too.
+
+'''XmlTools command:'''
+<pre>XmlTools --invert-elements --element-name "Translation" --files "OBANheli_interior09.xml"</pre>
+
+{| style="margin: 1em auto 1em auto;" <!-- Centers table -->
+! style="width: 50%;" | XML Original
+! style="width: 50%;" | XML After Command
+|-
+|
+ <Oni>
+      <OBAN id="0">
+            ...
+                  <OBANKeyFrame>
+                        ...
+                        <Translation><span style="color:blue">-184.349075 1312.973 -3162.01733</span></Translation>
+                        ...
+                  </OBANKeyFrame>
+                  <OBANKeyFrame>
+                        ...
+                        <Translation><span style="color:blue">-184.330032 1336.40686 -3162.01978</span></Translation>
+                        ...
+                  </OBANKeyFrame>
+                  ...
+                  <OBANKeyFrame>
+                        ...
+                        <Translation><span style="color:blue">-185.234482 1465.60852 -3060.43579</span></Translation>
+                        ...
+                  </OBANKeyFrame>
+                  <OBANKeyFrame>
+                        ...
+                        <Translation><span style="color:blue">-185.233032 1465.56641 -3060.47461</span></Translation>
+                        ...
+                  </OBANKeyFrame>
+            ...
+      </OBAN>
+ </Oni>
+|
+ <Oni>
+      <OBAN id="0">
+            ...
+                  <OBANKeyFrame>
+                        ...
+                        <Translation><span style="color:red">-185.233032 1465.56641 -3060.47461</span></Translation>
+                        ...
+                  </OBANKeyFrame>
+                  <OBANKeyFrame>
+                        ...
+                        <Translation><span style="color:red">-185.234482 1465.60852 -3060.43579</span></Translation>
+                        ...
+                  </OBANKeyFrame>
+                  ...
+                  <OBANKeyFrame>
+                        ...
+                        <Translation><span style="color:red">-184.330032 1336.40686 -3162.01978</span></Translation>
+                        ...
+                  </OBANKeyFrame>
+                  <OBANKeyFrame>
+                        ...
+                        <Translation><span style="color:red">-184.349075 1312.973 -3162.01733</span></Translation>
+                        ...
+                  </OBANKeyFrame>
+            ...
+      </OBAN>
+ </Oni>
+|}
+
+=Patch file operations=
+
+==Overview==
+
+==@XML_TOOLS==
+
+===Description===
+
+This operation allows to specify options related with the XmlTools program. Currently only allows to specify the minimum XmlTools version necessary to apply the patch file.
+
+Usage:
+<tt>@XML_TOOLS Version "XmlToolsVersion"</tt>
+
+===Example===
+
+Let's say your patch is only compatible with XmlTools 2.0.
+
+'''XmlTools patch command:'''
+<pre>@XML_TOOLS Version "2.0"</pre>
+
+Note that by "2.0" it means that it is also compatible with XmlTools 2.0a, 2.0b etc.
+
+==@ADD_INSIDE_NODES==
+
+===Description===
+
+This operation allows to insert new XML inside existing XML nodes. The XML to insert must be contained between <tt><xml></tt> and <tt></xml></tt> tags as seen bellow.
+
+Usage:
+
+<tt>@ADD_INSIDE_NODES</tt>
+
+<tt><xml></tt>
+
+<tt>XML to insert</tt>
+
+<tt></xml></tt>
+
+===Example===
+
+Let's say your want do add a new glass particle to the SWAT Griffin ONCC.
+
+'''XmlTools patch command:'''
+ @ADD_INSIDE_NODES ElementName "Particles" ParentElementName "ONCP" Files "ONCCgriffin_swat.xml"
+ <xml>
+     <ONCPParticle>
+          <Name>glass_break</Name>
+          <Type>glass_break</Type>
+          <BodyPart>None</BodyPart>
+     </ONCPParticle>
+ </xml>
+
+{| style="margin: 1em auto 1em auto;" <!-- Centers table -->
+! style="width: 50%;" | XML Original
+! style="width: 50%;" | XML After Command
+|-
+|
+ <Oni>
+      ...
+      <ONCP id="3">
+            <Particles>
+                  ...
+                  <span style="color:blue"><ONCPParticle></span>
+                      <span style="color:blue"><Name>glow</Name></span>
+                      <span style="color:blue"><Type>h2h_griglow_e01</Type></span>
+                      <span style="color:blue"><BodyPart>None</BodyPart></span>
+                  <span style="color:blue"></ONCPParticle></span>
+            <Particles>
+      ...
+      </ONCP>
+ </Oni>
+|
+ <Oni>
+      ...
+      <ONCP id="3">
+            <Particles>
+                  ...
+                  <ONCPParticle>
+                      <Name>glow</Name>
+                      <Type>h2h_griglow_e01</Type>
+                      <BodyPart>None</BodyPart>
+                  </ONCPParticle>
+                  <span style="color:red"><ONCPParticle></span>
+                      <span style="color:red"><Name>glass_break</Name></span>
+                      <span style="color:red"><Type>glass_break</Type></span>
+                      <span style="color:red"><BodyPart>None</BodyPart></span>
+                  <span style="color:red"></ONCPParticle></span>
+            <Particles>
+      ...
+      </ONCP>
+ </Oni>
+|}
+
+==@REMOVE_NODES==
+
+===Description===
+
+This operation allows to remove existing XML nodes.
+
+Usage:
+<tt>@REMOVE_NODES</tt>
+
+===Example===
+
+Let's say your want do remove the glass particle from the SWAT Griffin ONCC.
+
+'''XmlTools patch command:'''
+ @REMOVE_NODES XPathExpression "/Oni/ONCP/Particles/ONCPParticle[Name = 'glass_break']" Files "ONCCgriffin_swat.xml"
+
+{| style="margin: 1em auto 1em auto;" <!-- Centers table -->
+! style="width: 50%;" | XML Original
+! style="width: 50%;" | XML After Command
+|-
+|
+ <Oni>
+      ...
+      <ONCP id="3">
+            <Particles>
+                  ...
+                  <span style="color:blue"><ONCPParticle></span>
+                      <span style="color:blue"><Name>glow</Name></span>
+                      <span style="color:blue"><Type>h2h_griglow_e01</Type></span>
+                      <span style="color:blue"><BodyPart>None</BodyPart></span>
+                  <span style="color:blue"></ONCPParticle></span>
+                  <span style="color:blue"><ONCPParticle></span>
+                      <span style="color:blue"><Name>glass_break</Name></span>
+                      <span style="color:blue"><Type>glass_break</Type></span>
+                      <span style="color:blue"><BodyPart>None</BodyPart></span>
+                  <span style="color:blue"></ONCPParticle></span>
+            <Particles>
+      ...
+      </ONCP>
+ </Oni>
+|
+ <Oni>
+      ...
+      <ONCP id="3">
+            <Particles>
+                  ...
+                  <span style="color:red"><ONCPParticle></span>
+                      <span style="color:red"><Name>glow</Name></span>
+                      <span style="color:red"><Type>h2h_griglow_e01</Type></span>
+                      <span style="color:red"><BodyPart>None</BodyPart></span>
+                  <span style="color:red"></ONCPParticle></span>
+            <Particles>
+      ...
+      </ONCP>
+ </Oni>
+|}
+
+==@COMMAND==
+
+===Description===
+
+This operation allows you to use any of the [[XmlTools#Command-line_operations|command line operations]] in a patch file.
+
+Usage:
+<tt>@COMMAND Options "Command line operation"</tt>
+
+Note: For command line input operations which use quotes ("") replace the double quotes with single quotes (<nowiki>''</nowiki>). If any XPath expression also includes single quotes you can double them to allow XmlTools to process the command.
+
+===Example===
+
+Let's say your want to perform the same operation in [[#Example|--add-values example]]. This operation adds the Unkillable and the NonCombatant flag to A_L18 character.
+
+'''XmlTools patch command:'''
+ @COMMAND Options "--add-values --new-val 'Unkillable NonCombatant' --xpath-expression '/Oni/Objects/CHAR[@Id=<nowiki>''3926''</nowiki>]/OSD/Flags' --files 'BINACJBOCharacter.xml'"
+
+Note that in the XPath expression we replace each single quote by two single quotes (allows XmlTools differentiate from the other single quotes around command line options).
+
+The resulting XML file is exactly the same of [[#Example|--add-values example]].
+
+==@CUSTOM_CODE==
+
+===Description===
+
+This operation allows you to use [[wikipedia:JavaScript|JavaScript]] to edit XML. 
+
+You can use this for complex logics and mathematical operations which aren't supported in other native operations.
+
+<u>You should only use this option as '''last resort'''</u> if you are using it for [[Anniversary_Edition/Framework#XML_patching|AE Patches]], because it is '''MUCH slower''' than all the other native options. Try <u>maintain your code as optimized as possible</u>, as the user code also highly affects the XmlTools performance while applying the patch.
+
+Usage:
+
+<tt>@CUSTOM_CODE</tt>
+
+<tt><nowiki><code></nowiki></tt>
+
+<tt>JavaScript for XML editing</tt>
+
+<tt><nowiki></code></nowiki></tt>
+
+You can exit prematurely from the JavaScript code using the <tt>return</tt> keyword. It is also possible output JavaScript variables to the console using the echo function: <tt>echo(var);</tt>. This function allows you to debug the code that you develop.
+
+The <tt>$xmlData</tt> global variable contains the XML of the current file. After you modify the XML, update this variable again with the new XML in order to XmlTools update correctly the file.
+
+XmlTools uses the [http://www.petetracey.com/jsxml/index.html JSXML XML Tools] JavaScript libraries to allow you to edit the XML. You can read it documentation in its [http://www.petetracey.com/jsxml/documentation.html website] or [http://script10k.oni2.net/documentation/xmltools/jsxml-documentation.htm here].
+
+===Example===
+
+Let's say your want to add one additional ammo and cell to all characters that are from TCTF team.
+
+'''XmlTools patch command:'''
+ @CUSTOM_CODE Files "BINACJBOCharacter.xml"
+ <nowiki><code></nowiki>
+       var myBuilder = new JSXMLBuilder();
+       myBuilder.load($xmlData); <span style="color:green">// Load the XML of the file for editing using the global variable</span>
+       
+       var elements = myBuilder.elements[0];
+       
+       var charactersNode = elements.childElement("Objects");
+       
+       var currAmmoElement, currCellsElement;
+       				
+       <span style="color:green">// Loop over all characters</span>
+       for (var i=0; (charactersNode.childElement(i)); i++){ <span style="color:green">// the condition checks if the ith element exists (!= undefined)</span>
+       	
+              var currChar=charactersNode.childElement(i);
+              
+              <span style="color:green">// Check if it is TCTF</span>
+              if(currChar.childElement("OSD").childElement("Team").text=="TCTF"){
+                     	
+                     <span style="color:green">// Get ammo and cell 'Use' XML elements</span>
+                     currAmmoElement=currChar.childElement("OSD").childElement("Inventory").childElement("Ammo").childElement("Use");
+                     currCellsElement=currChar.childElement("OSD").childElement("Inventory").childElement("EnergyCell").childElement("Use");
+                     
+                     <span style="color:green">// Add +1 to the current amount of ammo and cells to use</span>
+                     currAmmoElement.text=parseInt(currAmmoElement.text)+1;
+                     currCellsElement.text=parseInt(currCellsElement.text)+1;
+              }
+       }
+ 
+       $xmlData=myBuilder.generateXML(); <span style="color:green">// update the global variable with the new XML</span>
+ <nowiki></code></nowiki>
+
+{| style="margin: 1em auto 1em auto;" <!-- Centers table -->
+! style="width: 50%;" | XML Original
+! style="width: 50%;" | XML After Command
+|-
+|
+ <Oni>
+      <Objects>
+            ...
+            <CHAR Id="3926">
+                  ...
+                  <OSD>
+                        ...
+                        <Name>A_L18</Name>
+                        <Weapon>w8_mbo</Weapon>
+                        <Inventory>
+                              <Ammo>
+                                    <Use><span style="color:blue">'''0'''</span></Use>
+                                    ...
+                              </Ammo>
+                              <EnergyCell>
+                                    <Use><span style="color:blue">'''0'''</span></Use>
+                                    ...
+                              </EnergyCell>
+                        </Inventory>
+                        <Team>TCTF</Team>
+                  ...
+                  </OSD>
+            </CHAR>
+            <CHAR Id="7684">
+                  ...
+                  <OSD>
+                        ...
+                        <Name>D_Sbo93</Name>
+                        <Weapon>w1_tap</Weapon>
+                        <Inventory>
+                              <Ammo>
+                                    <Use><span style="color:blue">'''3'''</span></Use>
+                                    ...
+                              </Ammo>
+                              <EnergyCell>
+                                    <Use><span style="color:blue">'''1'''</span></Use>
+                                    ...
+                              </EnergyCell>
+                        </Inventory>
+                        <Team>TCTF</Team>
+                  ...
+                  </OSD>
+            </CHAR>
+            <CHAR Id="7606">
+                  ...
+                  <OSD>
+                        ...
+                        <Name>D_N76</Name>
+                        <Weapon />
+                        <Inventory>
+                              <Ammo>
+                                    <Use>'''0'''</Use>
+                                    ...
+                              </Ammo>
+                              <EnergyCell>
+                                    <Use>'''0'''</Use>
+                                    ...
+                              </EnergyCell>
+                        </Inventory>
+                        <Team>Neutral</Team>
+                  ...
+                  </OSD>
+            </CHAR>
+            ...
+      ...
+      </Objects>
+ </Oni>
+|
+ <Oni>
+      <Objects>
+            ...
+            <CHAR Id="3926">
+                  ...
+                  <OSD>
+                        ...
+                        <Name>A_L18</Name>
+                        <Weapon>w8_mbo</Weapon>
+                        <Inventory>
+                              <Ammo>
+                                    <Use><span style="color:red">'''1'''</span></Use>
+                                    ...
+                              </Ammo>
+                              <EnergyCell>
+                                    <Use><span style="color:red">'''1'''</span></Use>
+                                    ...
+                              </EnergyCell>
+                        </Inventory>
+                        <Team>TCTF</Team>
+                  ...
+                  </OSD>
+            </CHAR>
+            <CHAR Id="7684">
+                  ...
+                  <OSD>
+                        ...
+                        <Name>D_Sbo93</Name>
+                        <Weapon>w1_tap</Weapon>
+                        <Inventory>
+                              <Ammo>
+                                    <Use><span style="color:red">'''4'''</span></Use>
+                                    ...
+                              </Ammo>
+                              <EnergyCell>
+                                    <Use><span style="color:red">'''2'''</span></Use>
+                                    ...
+                              </EnergyCell>
+                        </Inventory>
+                        <Team>TCTF</Team>
+                  ...
+                  </OSD>
+            </CHAR>
+            <CHAR Id="7606">
+                  ...
+                  <OSD>
+                        ...
+                        <Name>D_N76</Name>
+                        <Weapon />
+                        <Inventory>
+                              <Ammo>
+                                    <Use>'''0'''</Use>
+                                    ...
+                              </Ammo>
+                              <EnergyCell>
+                                    <Use>'''0'''</Use>
+                                    ...
+                              </EnergyCell>
+                        </Inventory>
+                        <Team>Neutral</Team>
+                  ...
+                  </OSD>
+            </CHAR>
+            ...
+      ...
+      </Objects>
+ </Oni>
+|}
+
+[[Category:Bi-platform modding tools]][[Category:Completed modding tools]][[Category:Modding tutorials]]
