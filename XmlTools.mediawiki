@@ -5,19 +5,18 @@ This documentation uses many [[wikipedia:XML|XML]] technical expressions such as
 You can get a rapid and good tutorial to get familiar with this expressions and XML itself [http://www.w3schools.com/xml/xml_whatis.asp in this page].
 
 ==Overview==
-XmlTools is a command-line modding tool that operates on XML files, including those exported by [[OniSplit#XML|OniSplit]]. It supports many operations in XML files and even non implemented operations using custom javascript code. 
+XmlTools is a command-line modding tool that operates on XML files. It supports many operations in XML files and even non implemented operations using custom javascript code. 
 
 It is written in C++, works in both Mac OS X and Windows and is currently very efficient in terms of performance.
 
-The initial version was written to help with the development of the Old China level mod and was also written in C# (previous 2.0) but later it was rewritten to C++ due to performance reasons and cross platform problems. It was then developed further for the purposes of the [[AE]] so that resources could be patched smartly. To learn about the overall process, read [[Making a patch mod]] and [[Anniversary Edition/Framework#XML patching|AE Framework - XML patching]].
+The initial version was written to help with the development of the Old China level mod in [https://en.wikipedia.org/wiki/Oni_(video_game) Oni videogame] and was also written in C# (previous 2.0) but later it was rewritten to C++ due to performance reasons and cross platform problems.
 
 XmlTools can be used as a standalone tool or as a base for another tools. It can be issued commands directly on the command-line interface (CLI) or passed a text file on the CLI with a list of commands to perform.
 
 Aditional documentation for XmlTools can be found in [[XmlTools/Full documentation]].
 
 ==Links==
-*Download the tool [http://mods.oni2.net/node/265 here] and its dependencies [http://mods.oni2.net/node/304 here] or download them all using the [[AEI]].
-*XmlTools is used along with OniSplit as the backend for the GUI tool [[Vago_(tool)|Vago]].
+*Download the tool [http://mods.oni2.net/node/265 here] and its dependencies [http://mods.oni2.net/node/304 here].
 
 ==Features==
 *'''Update all values in a set of XML elements''' (e.g., repositioning an OBAN animation or adjusting the pelvis height of a TRAM).
@@ -171,5 +170,3 @@ The values of the following options inputs must be <u>always</u> inside of quote
 
 <tt>Options</tt>
 :Allows to specify any option of [[#Command-line_operations| command-line operations]]. Values must be within " ' " to avoid confusion with the quotes.
-
-[[Category:Bi-platform modding tools]][[Category:Completed modding tools]][[Category:Modding tutorials]]
